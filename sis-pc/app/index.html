@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Cache busting: force the browser to fetch the latest resources every time -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="icon" href="data:,">
+<title>SpaceIntelliSim v2 - Drosophila Embodied Spatial Intelligence</title>
+<style>
+  :root{--bg:#0f1419;--panel:#1a212b;--line:#2a3543;--txt:#e6edf3;--muted:#8b98a5;
+    --aff:#3b82f6;--intr:#22c55e;--eff:#f97316;--mem:#a855f7;--accent:#fbbf24;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;overflow:hidden;}
+  header{padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  header h1{font-size:15px;}
+  header .sub{font-size:11px;color:var(--muted);}
+  .ctrls{display:flex;gap:7px;align-items:center;margin-left:auto;flex-wrap:wrap;}
+  button{background:#243042;color:var(--txt);border:1px solid var(--line);
+    padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;}
+  button:hover{background:#2d3b50;}
+  button.on{background:var(--intr);color:#04210f;border-color:var(--intr);}
+  label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+  input[type=range]{width:90px;}
+  .stage{display:flex;height:calc(100vh - 46px);}
+  .wrap{flex:1;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr auto;
+    gap:1px;background:var(--line);min-width:0;}
+  .cell{background:var(--bg);position:relative;overflow:hidden;}
+  .cell .lbl{position:absolute;top:6px;left:8px;font-size:11px;color:var(--muted);
+    z-index:2;pointer-events:none;}
+  #graphCell{grid-row:1/3;display:flex;flex-direction:column;}
+  #worldCell{}
+  #botCell{display:flex;background:var(--panel);}
+  .sidebar{width:248px;flex:0 0 248px;background:var(--panel);padding:10px;
+    overflow-y:auto;border-left:1px solid var(--line);height:calc(100vh - 46px);}
+  .card{background:#141b24;border:1px solid var(--line);border-radius:7px;
+    padding:9px;margin-bottom:9px;}
+  .card h3{font-size:12px;margin-bottom:6px;color:var(--accent);}
+  .row{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;color:var(--muted);}
+  .row b{color:var(--txt);font-variant-numeric:tabular-nums;}
+  canvas{display:block;}
+  .legend div{font-size:11px;color:var(--muted);margin:2px 0;}
+  .legend span{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
+  .bar{height:7px;background:#243042;border-radius:4px;overflow:hidden;margin-top:2px;}
+  .bar i{display:block;height:100%;}
+  .main{flex:1;display:flex;flex-direction:column;}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SpaceIntelliSim v2 · Embodied Spatial Intelligence</h1>
+    <div class="sub">E-PG compass · P-EN path integration · ER visual anchoring · FB vector planning · PFL3 steering · MB spatial memory · PFN self-motion · DNa02 motor output · APL/ExR/OA modulation - aligned with FlyWire v783</div>
+  </div>
+  <div class="ctrls">
+    <button id="place" class="on">Place food</button>
+    <button id="placeDanger">Place danger</button>
+    <label>Speed<input id="speed" type="range" min="1" max="30" value="10"></label>
+    <button id="play" class="on">⏸ Pause</button>
+    <button id="dark">Darkness</button>
+    <button id="sky">Sky compass</button>
+    <button id="visual">Visual frontend</button>
+    <button id="selfmotion" class="on">Self-motion</button>
+    <button id="mem" class="on">Memory ON</button>
+    <button id="reset">↻ Reset</button>
+  </div>
+</header>
+<div class="stage">
+<div class="wrap">
+  <div class="cell" id="graphCell">
+    <div class="lbl">Neuron activation pathway graph (click a neuron to trace its path)</div>
+    <canvas id="graph" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  </div>
+  <div class="cell" id="worldCell">
+    <canvas id="world" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+  </div>
+  <div class="cell" id="botCell">
+    <div style="flex:0 0 150px;position:relative;">
+      <canvas id="compass" width="150" height="150"></canvas>
+    </div>
+    <div style="flex:1;position:relative;">
+      <canvas id="heatmap"></canvas>
+    </div>
+  </div>
+</div>
+<div class="sidebar" id="sidebar">
+  <div class="card" id="connectomeCard">
+    <h3>Connectome</h3>
+    <div class="row">Data source <b id="cnSource">-</b></div>
+    <div class="row">Neurons <b id="cnNodes">0</b></div>
+    <div class="row">Synaptic connections <b id="cnEdges">0</b></div>
+    <div class="row">Excitatory / inhibitory <b id="cnSign">-</b></div>
+    <div class="row">CX dynamics <b id="cnDyn">-</b></div>
+    <div class="row">bump coherence <b id="cnCoh">-</b></div>
+    <div class="row">MB memory <b id="cnMB">-</b></div>
+    <div class="row">PFL3 steering <b id="cnSteer">-</b></div>
+    <div class="row">FB vector (hΔ) <b id="cnFB">-</b></div>
+    <div class="row">M4 sky compass <b id="cnSky">-</b></div>
+    <div class="row">M8 visual frontend <b id="cnVis">-</b></div>
+    <div class="row">M9 self-motion (PFN) <b id="cnSM">-</b></div>
+    <div class="row">M10 motor output (DN) <b id="cnMO">-</b></div>
+    <div class="row">M11 state modulation <b id="cnSTM">-</b></div>
+  </div>
+  <div class="card" id="neuronCard">
+    <h3>Neuron details</h3>
+    <div id="neuronEmpty" style="font-size:11px;color:var(--muted);">
+      Click any neuron in the graph to view its real identity and connections
+    </div>
+    <div id="neuronDetail" style="display:none;">
+      <div class="row">cell_type <b id="nnType">-</b></div>
+      <div class="row">Module <b id="nnMod">-</b></div>
+      <div class="row">root_id <b id="nnRoot" style="font-size:10px;">-</b></div>
+      <div class="row">Upstream inputs <b id="nnUp">0</b></div>
+      <div class="row">Downstream outputs <b id="nnDown">0</b></div>
+      <div class="row">Activation path <b id="nnPath">0</b> neurons</div>
+      <a id="nnCodex" href="#" target="_blank" rel="noopener"
+         style="display:none;font-size:11px;color:#60a5fa;margin-top:5px;">
+        View this neuron in FlyWire Codex →</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Navigation state</h3>
+    <div class="row">Heading θ <b id="heading">0°</b></div>
+    <div class="row">Goal direction <b id="tgt">-</b></div>
+    <div class="row">Steering command <b id="steer">0</b></div>
+    <div class="row">Steps <b id="step">0</b></div>
+    <div class="row">Goals reached <b id="reached">0</b></div>
+    <div class="row">Mode <b id="mode">Visual anchoring</b></div>
+  </div>
+  <div class="card">
+    <h3>MB spatial memory</h3>
+    <div class="row">KC sparsity <b id="kc">0%</b></div>
+    <div class="row">MBON approach <b id="mbonA">0.50</b></div>
+    <div class="bar"><i id="barA" style="width:50%;background:#22c55e"></i></div>
+    <div class="row">MBON avoidance <b id="mbonV">0.50</b></div>
+    <div class="bar"><i id="barV" style="width:50%;background:#ef4444"></i></div>
+    <div class="row">DAN dopamine <b id="dan">-</b></div>
+  </div>
+  <div class="card">
+    <h3>home vector</h3>
+    <div class="row">Homing direction <b id="homeAng">0°</b></div>
+    <div class="row">Homing distance <b id="homeDist">0.0</b></div>
+  </div>
+  <div class="card">
+    <h3>Legend</h3>
+    <div class="legend">
+      <div><span style="background:var(--aff)"></span>Sensory/visual (afferent)</div>
+      <div><span style="background:var(--intr)"></span>E-PG/P-EN/FB (intrinsic)</div>
+      <div><span style="background:var(--mem)"></span>KC/DAN/MBON (memory)</div>
+      <div><span style="background:var(--eff)"></span>PFL3/DN/motor (efferent)</div>
+    </div>
+  </div>
+</div>
+</div><!-- /.stage -->
+<!-- Cache-busting dynamic loading: append a timestamp query string to each script to guarantee ordered loading and always fetch the latest -->
+<script>
+(function(){
+  // connectome_viz_data.js loads first (injects window.CONNECTOME so graph.js can use the real v783 subgraph);
+  // if that file does not exist (export script not run), onerror skips it and graph.js automatically falls back to the hand-written graph.
+  // connectome_viz_data.js: real connectome visualization subgraph; cx_dynamics_data.js: real CX weight matrix (drives the dynamics);
+  // if either is missing, onerror skips it → automatic fallback (hand-written graph / hand-written bump).
+  var files = ['connectome_viz_data.js','cx_dynamics_data.js','mb_dynamics_data.js','steering_dynamics_data.js','visual_frontend_data.js','self_motion_data.js','motor_output_data.js','state_modulator_data.js','core.js','world.js','graph.js','viz.js','app.js'];
+  var v = Date.now(); // Generate a unique version number on each open
+  (function load(i){
+    if(i>=files.length) return;
+    var s = document.createElement('script');
+    s.src = files[i] + '?v=' + v; // e.g. core.js?v=1719... to bypass the cache
+    s.onload = function(){ load(i+1); };// Strictly ordered loading
+    s.onerror = function(){
+      // A missing data file (connectome/cx_dynamics/mb_dynamics/self_motion/motor_output/state_modulator) is normal (automatic fallback to hand-written); only other failures are errors
+      if(!/connectome|cx_dynamics|mb_dynamics|steering_dynamics|visual_frontend|self_motion|motor_output|state_modulator/.test(files[i])) console.error('Failed to load:', s.src);
+      load(i+1); // Continue loading subsequent scripts without breaking the chain
+    };
+    document.body.appendChild(s);
+  })(0);
+})();
+</script>
+</body>
+</html>

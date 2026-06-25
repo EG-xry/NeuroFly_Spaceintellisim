@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1a1a2e">FAFB v783 Three Core Tables → FlyGM Graph Model</text>
+  <text x="480" y="66" text-anchor="middle" font-size="14" fill="#6b7280">How data is transformed into a connectome-structured neural controller</text>
+
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <!-- Left: three tables -->
+  <text x="180" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">FlyWire v783 Data Tables</text>
+
+  <g>
+    <rect x="40" y="120" width="280" height="86" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+    <text x="56" y="145" font-size="14" font-weight="700" fill="#312e81">Neuron table (neurons)</text>
+    <text x="56" y="167" font-size="12" fill="#4338ca">root_id · super_class · flow · nt_type</text>
+    <text x="56" y="188" font-size="12" fill="#6366f1">~139,000 neurons</text>
+  </g>
+
+  <g>
+    <rect x="40" y="218" width="280" height="86" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <text x="56" y="243" font-size="14" font-weight="700" fill="#166534">Connection table (connections)</text>
+    <text x="56" y="265" font-size="12" fill="#15803d">pre · post · syn_count · nt_type</text>
+    <text x="56" y="286" font-size="12" fill="#22c55e">~24 million directed edges</text>
+  </g>
+
+  <g>
+    <rect x="40" y="316" width="280" height="86" rx="10" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
+    <text x="56" y="341" font-size="14" font-weight="700" fill="#9d174d">Transmitter prediction (annotations)</text>
+    <text x="56" y="363" font-size="12" fill="#be185d">ACh/GLU/GABA/GLY → excitatory/inhibitory</text>
+    <text x="56" y="384" font-size="12" fill="#ec4899">edge sign ±</text>
+  </g>
+
+  <!-- arrows to middle -->
+  <line x1="320" y1="163" x2="400" y2="200" stroke="#4b5563" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="320" y1="261" x2="400" y2="261" stroke="#4b5563" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="320" y1="359" x2="400" y2="322" stroke="#4b5563" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Middle: transform -->
+  <g>
+    <rect x="410" y="200" width="180" height="120" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="500" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Parse + sign assignment</text>
+    <text x="500" y="258" text-anchor="middle" font-size="12" fill="#b45309">W[v,u]=N_exc − N_inh</text>
+    <text x="500" y="280" text-anchor="middle" font-size="12" fill="#b45309">three-way split V_a/V_i/V_e</text>
+    <text x="500" y="302" text-anchor="middle" font-size="12" fill="#b45309">→ edge_index (COO)</text>
+  </g>
+
+  <line x1="590" y1="260" x2="660" y2="260" stroke="#4b5563" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Right: FlyGM graph -->
+  <g>
+    <rect x="670" y="150" width="250" height="220" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+    <text x="795" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">FlyGM graph controller</text>
+
+    <!-- afferent nodes -->
+    <circle cx="710" cy="225" r="14" fill="#3b82f6"/>
+    <circle cx="710" cy="265" r="14" fill="#3b82f6"/>
+    <text x="710" y="305" text-anchor="middle" font-size="11" fill="#1d4ed8">V_a afferent</text>
+
+    <!-- intrinsic nodes -->
+    <circle cx="795" cy="210" r="13" fill="#22c55e"/>
+    <circle cx="795" cy="250" r="13" fill="#22c55e"/>
+    <circle cx="795" cy="290" r="13" fill="#22c55e"/>
+    <text x="795" y="325" text-anchor="middle" font-size="11" fill="#15803d">V_i intrinsic</text>
+
+    <!-- efferent nodes -->
+    <circle cx="880" cy="225" r="14" fill="#f97316"/>
+    <circle cx="880" cy="265" r="14" fill="#f97316"/>
+    <text x="880" y="305" text-anchor="middle" font-size="11" fill="#c2410c">V_e efferent</text>
+
+    <!-- edges -->
+    <line x1="724" y1="225" x2="782" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="724" y1="265" x2="782" y2="250" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="724" y1="265" x2="782" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="808" y1="210" x2="866" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="808" y1="250" x2="866" y2="265" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="808" y1="290" x2="866" y2="265" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+
+  <!-- bottom flow -->
+  <text x="795" y="395" text-anchor="middle" font-size="12" fill="#475569">observation → V_a → message passing W·H → V_e → action</text>
+
+  <!-- footnote -->
+  <rect x="40" y="440" width="880" height="56" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="60" y="465" font-size="12.5" fill="#374151"><tspan font-weight="700">Key mapping:</tspan> node=neuron · edge=synapse (syn_count sets magnitude) · sign=transmitter (excitatory+/inhibitory−) · flow type=three-way node split</text>
+  <text x="60" y="485" font-size="12.5" fill="#374151">The connectome weights W serve as a fixed recurrent operator; only the encoder/decoder/intrinsic descriptor η/update MLP are trained</text>
+</svg>

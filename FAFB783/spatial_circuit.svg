@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="500" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1a1a2e">Fruit-Fly Spatial-Cognition Circuit (Based on FlyWire FAFB v783)</text>
+  <text x="500" y="66" text-anchor="middle" font-size="14" fill="#6b7280">CX real-time navigation · MB spatial memory · FB bridging closed loop</text>
+
+  <defs>
+    <marker id="a1" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#374151"/>
+    </marker>
+    <marker id="a2" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- ============ inputs ============ -->
+  <g>
+    <rect x="30" y="110" width="150" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="105" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Visual landmark</text>
+    <text x="105" y="155" text-anchor="middle" font-size="11" fill="#64748b">bright spot / dark line</text>
+  </g>
+  <g>
+    <rect x="30" y="190" width="150" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="105" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Self-motion</text>
+    <text x="105" y="235" text-anchor="middle" font-size="11" fill="#64748b">turning / vestibular sense</text>
+  </g>
+  <g>
+    <rect x="30" y="400" width="150" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="105" y="425" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Food/danger</text>
+    <text x="105" y="445" text-anchor="middle" font-size="11" fill="#64748b">reward/punishment stimulus</text>
+  </g>
+
+  <!-- ============ CX block ============ -->
+  <rect x="250" y="90" width="320" height="220" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="410" y="115" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Central Complex CX (compass + odometer)</text>
+
+  <!-- EB ring -->
+  <circle cx="350" cy="200" r="48" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  <text x="350" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">EB ellipsoid body</text>
+  <!-- bump -->
+  <circle cx="350" cy="152" r="11" fill="#1d4ed8"/>
+  <text x="350" y="208" text-anchor="middle" font-size="12" fill="#2563eb">E-PG</text>
+  <text x="350" y="224" text-anchor="middle" font-size="10" fill="#3b82f6">bump=heading</text>
+
+  <!-- ER -->
+  <g>
+    <rect x="445" y="135" width="100" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="495" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">ER (Ring)</text>
+    <text x="495" y="171" text-anchor="middle" font-size="10" fill="#2563eb">visual anchoring</text>
+  </g>
+  <!-- PEN -->
+  <g>
+    <rect x="445" y="220" width="100" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="495" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">P-EN</text>
+    <text x="495" y="256" text-anchor="middle" font-size="10" fill="#2563eb">path integration</text>
+  </g>
+
+  <!-- inputs to CX -->
+  <line x1="180" y1="138" x2="443" y2="150" stroke="#374151" stroke-width="2" marker-end="url(#a1)"/>
+  <text x="290" y="128" font-size="10" fill="#6b7280">Hebbian</text>
+  <line x1="180" y1="218" x2="443" y2="240" stroke="#374151" stroke-width="2" marker-end="url(#a1)"/>
+  <!-- ER->EPG, PEN->EPG -->
+  <line x1="445" y1="157" x2="398" y2="170" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#a1)"/>
+  <line x1="445" y1="242" x2="398" y2="200" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#a1)"/>
+
+  <!-- ============ MB block ============ -->
+  <rect x="250" y="360" width="320" height="160" rx="14" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5"/>
+  <text x="410" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#9d174d">Mushroom Body MB (spatial memory write/read)</text>
+
+  <g>
+    <rect x="270" y="405" width="80" height="44" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="310" y="425" text-anchor="middle" font-size="12" font-weight="600" fill="#9d174d">KC</text>
+    <text x="310" y="441" text-anchor="middle" font-size="10" fill="#be185d">sparse encoding</text>
+  </g>
+  <g>
+    <rect x="370" y="405" width="80" height="44" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="410" y="425" text-anchor="middle" font-size="12" font-weight="600" fill="#9d174d">DAN</text>
+    <text x="410" y="441" text-anchor="middle" font-size="10" fill="#be185d">dopamine writing</text>
+  </g>
+  <g>
+    <rect x="470" y="405" width="80" height="44" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="510" y="425" text-anchor="middle" font-size="12" font-weight="600" fill="#9d174d">MBON</text>
+    <text x="510" y="441" text-anchor="middle" font-size="10" fill="#be185d">memory output</text>
+  </g>
+  <!-- LTD note -->
+  <line x1="350" y1="427" x2="368" y2="427" stroke="#ec4899" stroke-width="1.8" marker-end="url(#a1)"/>
+  <line x1="450" y1="427" x2="468" y2="427" stroke="#ec4899" stroke-width="1.8" marker-end="url(#a1)"/>
+  <text x="410" y="470" text-anchor="middle" font-size="10" fill="#be185d">DAN→LTD weakens KC→MBON synapse = memory</text>
+  <!-- inputs to MB -->
+  <line x1="180" y1="428" x2="268" y2="428" stroke="#374151" stroke-width="2" marker-end="url(#a1)"/>
+  <line x1="350" y1="246" x2="310" y2="403" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+  <text x="318" y="330" font-size="10" fill="#94a3b8">landmark→KC</text>
+
+  <!-- ============ FB block ============ -->
+  <rect x="650" y="230" width="300" height="150" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="800" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">Fan-shaped Body FB (action-planning dial)</text>
+  <g>
+    <rect x="675" y="275" width="120" height="44" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="735" y="295" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">hΔ (hDelta)</text>
+    <text x="735" y="311" text-anchor="middle" font-size="10" fill="#15803d">grid→spatial vector</text>
+  </g>
+  <text x="800" y="345" text-anchor="middle" font-size="11" fill="#15803d">target direction − current heading</text>
+  <text x="800" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">= angular error</text>
+
+  <!-- MBON -> FB -->
+  <line x1="550" y1="420" x2="700" y2="322" stroke="#dc2626" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="610" y="385" font-size="10" fill="#dc2626">memory evaluation</text>
+  <!-- EPG/EB -> FB compare -->
+  <line x1="568" y1="200" x2="720" y2="270" stroke="#dc2626" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="620" y="220" font-size="10" fill="#dc2626">current heading</text>
+
+  <!-- ============ output ============ -->
+  <g>
+    <rect x="760" y="430" width="190" height="70" rx="12" fill="#ffedd5" stroke="#f97316" stroke-width="2.5"/>
+    <text x="855" y="458" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">Turn control → movement</text>
+    <text x="855" y="480" text-anchor="middle" font-size="11" fill="#c2410c">PEN / DN → six-leg gait</text>
+  </g>
+  <line x1="800" y1="380" x2="845" y2="428" stroke="#374151" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- feedback loop -->
+  <path d="M 855 500 Q 855 555 495 555 Q 495 555 495 268" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+  <text x="640" y="575" text-anchor="middle" font-size="11" fill="#6b7280">Closed loop: turning changes heading → update bump (until it coincides with the target)</text>
+
+  <!-- legend -->
+  <rect x="30" y="500" width="14" height="14" fill="#3b82f6"/><text x="50" y="512" font-size="11" fill="#374151">CX compass/navigation</text>
+  <rect x="30" y="520" width="14" height="14" fill="#ec4899"/><text x="50" y="532" font-size="11" fill="#374151">MB spatial memory</text>
+  <rect x="160" y="500" width="14" height="14" fill="#22c55e"/><text x="180" y="512" font-size="11" fill="#374151">FB bridge/action planning</text>
+  <rect x="160" y="520" width="14" height="14" fill="#f97316"/><text x="180" y="532" font-size="11" fill="#374151">motor output</text>
+</svg>

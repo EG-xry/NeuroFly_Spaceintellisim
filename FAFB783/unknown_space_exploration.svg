@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1a1a2e">The Fruit Fly Processing Unknown Space: A Three-Stage Neural Mechanism</text>
+  <text x="500" y="66" text-anchor="middle" font-size="14" fill="#6b7280">The active-inference closed loop from "cold-starting the internal reference frame" to "mapping while exploring"</text>
+
+  <defs>
+    <marker id="ax" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#374151"/>
+    </marker>
+    <marker id="axb" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#3b82f6"/>
+    </marker>
+    <marker id="axp" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#ec4899"/>
+    </marker>
+  </defs>
+
+  <!-- timeline arrow -->
+  <line x1="60" y1="100" x2="940" y2="100" stroke="#cbd5e1" stroke-width="2" marker-end="url(#ax)"/>
+  <text x="935" y="92" text-anchor="end" font-size="11" fill="#94a3b8">time / exploration progress</text>
+
+  <!-- ===== Stage 1 ===== -->
+  <rect x="50" y="120" width="280" height="220" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="190" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">① Cold start: establish internal reference frame</text>
+
+  <!-- EB ring with bump -->
+  <circle cx="190" cy="225" r="45" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  <circle cx="190" cy="180" r="10" fill="#1d4ed8"/>
+  <text x="190" y="232" text-anchor="middle" font-size="11" fill="#2563eb">E-PG</text>
+  <text x="190" y="248" text-anchor="middle" font-size="10" fill="#3b82f6">arbitrary-phase bump</text>
+  <text x="190" y="295" text-anchor="middle" font-size="11" fill="#1e40af">ring attractor condenses spontaneously</text>
+  <text x="190" y="313" text-anchor="middle" font-size="11" fill="#1e40af">Δ7 global inhibition→single bump</text>
+  <text x="190" y="331" text-anchor="middle" font-size="10" fill="#64748b">"set a baseline first; heading not yet bound to outside"</text>
+
+  <line x1="330" y1="225" x2="375" y2="225" stroke="#374151" stroke-width="2.5" marker-end="url(#ax)"/>
+
+  <!-- ===== Stage 2 ===== -->
+  <rect x="385" y="120" width="280" height="220" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="525" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">② Active exploration: movement + binding</text>
+
+  <g>
+    <rect x="405" y="165" width="110" height="40" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="460" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">P-EN</text>
+    <text x="460" y="198" text-anchor="middle" font-size="9.5" fill="#15803d">path integration</text>
+  </g>
+  <g>
+    <rect x="535" y="165" width="110" height="40" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="590" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">ER (Ring)</text>
+    <text x="590" y="198" text-anchor="middle" font-size="9.5" fill="#2563eb">visual landmark</text>
+  </g>
+  <!-- binding star -->
+  <text x="525" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">First Hebbian binding</text>
+  <text x="525" y="262" text-anchor="middle" font-size="11" fill="#374151">bump phase × landmark co-activation</text>
+  <text x="525" y="280" text-anchor="middle" font-size="11" fill="#374151">→ ER→EPG synapse reshaping</text>
+  <text x="525" y="305" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">relative heading → absolute heading</text>
+  <text x="525" y="325" text-anchor="middle" font-size="10" fill="#64748b">PEN works in darkness · ER anchors in light</text>
+
+  <line x1="665" y1="225" x2="710" y2="225" stroke="#374151" stroke-width="2.5" marker-end="url(#ax)"/>
+
+  <!-- ===== Stage 3 ===== -->
+  <rect x="720" y="120" width="270" height="220" rx="14" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5"/>
+  <text x="855" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#9d174d">③ Real-time mapping: write to memory</text>
+
+  <g>
+    <rect x="740" y="165" width="110" height="40" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="795" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#9d174d">KC</text>
+    <text x="795" y="198" text-anchor="middle" font-size="9.5" fill="#be185d">sparse environmental fingerprint</text>
+  </g>
+  <g>
+    <rect x="865" y="165" width="105" height="40" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="917" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#9d174d">DAN</text>
+    <text x="917" y="198" text-anchor="middle" font-size="9.5" fill="#be185d">reward/punishment writing pen</text>
+  </g>
+  <line x1="850" y1="185" x2="863" y2="185" stroke="#ec4899" stroke-width="1.8" marker-end="url(#axp)"/>
+  <text x="855" y="245" text-anchor="middle" font-size="11" fill="#374151">encounter food/danger → DAN triggered</text>
+  <text x="855" y="265" text-anchor="middle" font-size="11" fill="#374151">LTD weakens KC→MBON synapse</text>
+  <text x="855" y="288" text-anchor="middle" font-size="11" font-weight="600" fill="#9d174d">= event-driven map writing</text>
+  <text x="855" y="312" text-anchor="middle" font-size="10" fill="#64748b">sparse → does not overwrite old memory</text>
+  <text x="855" y="330" text-anchor="middle" font-size="10" fill="#64748b">no event → memory neutral, pending write</text>
+
+  <!-- ===== closed loop ===== -->
+  <rect x="120" y="400" width="760" height="120" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="500" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Active-inference closed loop (movement → sensation → update internal state)</text>
+
+  <g>
+    <rect x="150" y="445" width="120" height="50" rx="10" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+    <text x="210" y="467" text-anchor="middle" font-size="12" font-weight="600" fill="#9a3412">Active movement</text>
+    <text x="210" y="484" text-anchor="middle" font-size="10" fill="#c2410c">turning/exploration</text>
+  </g>
+  <line x1="270" y1="470" x2="350" y2="470" stroke="#374151" stroke-width="2" marker-end="url(#ax)"/>
+
+  <g>
+    <rect x="360" y="445" width="120" height="50" rx="10" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+    <text x="420" y="467" text-anchor="middle" font-size="12" font-weight="600" fill="#075985">New sensory input</text>
+    <text x="420" y="484" text-anchor="middle" font-size="10" fill="#0369a1">viewpoint changes</text>
+  </g>
+  <line x1="480" y1="470" x2="560" y2="470" stroke="#374151" stroke-width="2" marker-end="url(#ax)"/>
+
+  <g>
+    <rect x="570" y="445" width="130" height="50" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+    <text x="635" y="467" text-anchor="middle" font-size="12" font-weight="600" fill="#312e81">Update internal state</text>
+    <text x="635" y="484" text-anchor="middle" font-size="10" fill="#4338ca">bump+memory</text>
+  </g>
+  <line x1="700" y1="470" x2="780" y2="470" stroke="#374151" stroke-width="2" marker-end="url(#ax)"/>
+
+  <g>
+    <rect x="790" y="445" width="70" height="50" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="825" y="467" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">Decision</text>
+    <text x="825" y="484" text-anchor="middle" font-size="10" fill="#15803d">next step</text>
+  </g>
+  <!-- loop back -->
+  <path d="M 825 495 Q 825 512 500 512 Q 210 512 210 497" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ax)"/>
+
+  <!-- three lines summary -->
+  <text x="60" y="560" font-size="12.5" fill="#374151"><tspan font-weight="700" fill="#1e40af">Direction line (CX):</tspan> bump cold start → PEN path integration → ER first binding → absolute heading</text>
+  <text x="60" y="585" font-size="12.5" fill="#374151"><tspan font-weight="700" fill="#9d174d">Memory line (MB):</tspan> KC continuously generates environmental fingerprints → on reward/punishment, DAN drives LTD write</text>
+  <text x="60" y="610" font-size="12.5" fill="#374151"><tspan font-weight="700" fill="#9a3412">Motor line:</tspan> active exploration produces new viewpoints, closing the loop that keeps the first two lines updating</text>
+</svg>
